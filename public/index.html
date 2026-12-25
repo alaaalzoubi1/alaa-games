@@ -1,0 +1,118 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>غرف لعب جماعية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">🎮</div>
+        <div>
+          <h1>غرف لعب جماعية</h1>
+          <p class="sub">أنشئ غرفة وادعُ أصدقاءك بالكود — يعمل برابط مستضاف أو على نفس الشبكة</p>
+        </div>
+      </div>
+      <div class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">جارٍ الاتصال...</span></div>
+    </header>
+
+    <main class="grid">
+      <section class="card" id="setupCard">
+        <h2>ابدأ</h2>
+        <p class="muted">اكتب اسمك، ثم أنشئ غرفة أو انضم لغرفة موجودة.</p>
+
+        <label class="label">اسمك</label>
+        <input id="playerName" class="input" placeholder="مثال: أحمد" maxlength="24" />
+
+        <div class="divider"></div>
+
+        <div class="two">
+          <div class="panel">
+            <h3>إنشاء غرفة (المضيف)</h3>
+            <label class="label">اسم الغرفة</label>
+            <input id="roomName" class="input" placeholder="مثال: غرفة الأصدقاء" maxlength="30" />
+            <button id="createBtn" class="btn primary">إنشاء غرفة</button>
+            <p class="hint">ستحصل على كود غرفة. شاركه مع أصدقائك لينضموا من نفس الرابط.</p>
+          </div>
+          <div class="panel">
+            <h3>الانضمام لغرفة</h3>
+            <label class="label">كود الغرفة</label>
+            <input id="roomCode" class="input code-input" placeholder="ABCD" maxlength="8" />
+            <button id="joinBtn" class="btn">انضم بالكود</button>
+            <p class="hint">أو اختر غرفة من قائمة الغرف المتاحة.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="rooms-head">
+          <h3>الغرف المتاحة</h3>
+          <button id="refreshRooms" class="btn small ghost">تحديث</button>
+        </div>
+        <div id="roomsList" class="rooms-list">
+          <div class="empty">لا توجد غرف حالياً. كن أول من ينشئ غرفة!</div>
+        </div>
+      </section>
+
+      <section class="card" id="roomCard" style="display:none;">
+        <div class="room-top">
+          <div>
+            <div class="room-badge">داخل الغرفة</div>
+            <h2 id="roomTitle">اسم الغرفة</h2>
+            <div class="room-meta">
+              <span>الكود: <strong id="roomCodeDisplay" class="code-badge">----</strong></span>
+              <button id="copyCodeBtn" class="btn tiny ghost">نسخ الكود</button>
+              <span id="hostTag" class="host-tag" style="display:none;">أنت المضيف</span>
+            </div>
+          </div>
+          <button id="leaveBtn" class="btn danger small">مغادرة</button>
+        </div>
+
+        <div class="room-grid">
+          <div class="players-panel">
+            <h3>اللاعبون (<span id="playersCount">0</span>)</h3>
+            <ul id="playersList" class="players-list"></ul>
+
+            <div class="share-box">
+              <h4>كيف ينضم الآخرون؟</h4>
+              <ol>
+                <li>شاركهم <strong>رابط الموقع</strong> (أو امسح الـ QR).</li>
+                <li>أعطهم <strong>كود الغرفة</strong> ليكتبوْه في خانة الانضمام.</li>
+              </ol>
+              <div class="addr-list" id="addrList">
+                <div class="addr muted">جارٍ تجهيز الرابط...</div>
+              </div>
+              <div class="qr-wrap">
+                <img id="qrImg" class="qr" alt="QR" style="display:none;" />
+                <div class="muted small-note">امسح الـ QR من جهاز آخر لفتح الموقع بسرعة.</div>
+              </div>
+              <p class="hint">ملاحظة: عند الاستضافة المجانية قد ينام السيرفر بعد فترة خمول ويحتاج ثوانٍ ليستيقظ.</p>
+            </div>
+          </div>
+
+          <div class="chat-panel">
+            <h3>الدردشة</h3>
+            <div id="chatLog" class="chat-log"></div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" class="input" placeholder="اكتب رسالة..." maxlength="500" autocomplete="off" />
+              <button class="btn primary" type="submit">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>غرف جماعية + دردشة</span>
+      <span id="selfInfo" class="muted"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
