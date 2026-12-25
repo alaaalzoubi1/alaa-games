@@ -134,3 +134,32 @@ h1 { margin: 0; font-size: 30px; letter-spacing: .2px; }
   .card { padding: 18px; }
   .msg { max-width: 92%; }
 }
+
+/* Game */
+.game-box { margin-top: 16px; background: #12162a; border: 1px solid #2f365a; border-radius: 12px; padding: 14px; }
+.game-box-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.game-box-head h3 { margin:0; font-size:16px; }
+.host-game-controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.host-game-controls .btn { width:auto; }
+.game-area { min-height: 80px; }
+.small-empty { padding: 16px; font-size: 13px; }
+.game-lobby { display:flex; flex-direction:column; gap:10px; }
+.game-card-promo { display:flex; gap:14px; align-items:flex-start; background:#1b203a; border:1px solid #3a4270; border-radius:12px; padding:14px; }
+.promo-icon { font-size:34px; line-height:1; }
+.promo-title { font-weight:800; font-size:17px; margin-bottom:4px; }
+.promo-desc { color:#d7dcfb; font-size:13px; line-height:1.7; }
+.promo-meta { color:#9ee8ce; font-size:12px; margin-top:6px; }
+.imposter-wrap { display:flex; flex-direction:column; gap:12px; }
+.progress-line { color:#d7dcfb; font-size:14px; }
+.secret-card { background:#171b2f; border:2px dashed #6f7aa8; border-radius:14px; padding:24px 16px; text-align:center; min-height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.secret-card.crew { border-color:#4fae8a; }
+.secret-card.imposter { border-color:#c45a72; }
+.secret-placeholder { font-size:42px; margin:10px 0 14px; }
+.secret-word { font-size:30px; font-weight:800; color:#d6bfff; margin:10px 0; line-height:1.4; word-break:break-word; }
+.imposter-text { color:#ff8aa1; }
+.game-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.game-actions .btn { width:auto; }
+.answer-card { background:#171b2f; border:1px solid #4a5488; border-radius:14px; padding:22px 16px; text-align:center; }
+.answer-card .big { font-size:42px; }
+.answer-word { font-size:30px; font-weight:800; color:#d6bfff; margin:10px 0; }
+.answer-imposter { font-size:16px; color:#f3f5ff; margin:0; }

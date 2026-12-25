@@ -77,6 +77,20 @@
             <h3>اللاعبون (<span id="playersCount">0</span>)</h3>
             <ul id="playersList" class="players-list"></ul>
 
+            <div class="game-box" id="gameBox">
+              <div class="game-box-head">
+                <h3>🎲 الألعاب</h3>
+                <span id="gameStatus" class="muted small-note">اختر لعبة للبدء</span>
+              </div>
+              <div id="hostGameControls" class="host-game-controls" style="display:none;">
+                <button id="startImposterBtn" class="btn primary">🕵️ ابدأ "من الإمبوستر؟"</button>
+                <button id="endGameBtn" class="btn danger small" style="display:none;">إنهاء اللعبة</button>
+              </div>
+              <div id="gameArea" class="game-area">
+                <div class="empty small-empty">المضيف يختار اللعبة. (تحتاجون 3 لاعبين على الأقل للإمبوستر)</div>
+              </div>
+            </div>
+
             <div class="share-box">
               <h4>كيف ينضم الآخرون؟</h4>
               <ol>
