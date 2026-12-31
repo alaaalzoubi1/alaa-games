@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>من الإمبوستر؟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="app page-game">
+    <header class="top top-compact">
+      <a class="back-link" href="index.html" id="backLink">← الرجوع للغرفة</a>
+      <div class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">جارٍ الاتصال...</span></div>
+    </header>
+
+    <main class="game-page">
+      <section class="card game-hero">
+        <div class="game-hero-top">
+          <div>
+            <div class="room-badge">لعبة جماعية</div>
+            <h1 class="game-title">🕵️ من الإمبوستر؟</h1>
+            <p class="muted game-sub">الجميع يعرف الكلمة السرية... إلا لاعب واحد هو الإمبوستر. ناقشوا واكتشفوه.</p>
+          </div>
+          <div class="room-mini">
+            <div class="muted small-note">الغرفة</div>
+            <div id="roomCodeDisplay" class="code-badge">----</div>
+            <div id="roomTitle" class="muted small-note"></div>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-chip">👥 اللاعبون: <strong id="playersCount">0</strong></span>
+          <span class="meta-chip" id="gameStatus">بانتظار البدء</span>
+          <span id="hostTag" class="host-tag" style="display:none;">أنت المضيف</span>
+        </div>
+
+        <div id="hostGameControls" class="host-game-controls" style="display:none;">
+          <button id="startImposterBtn" class="btn primary btn-block-mobile">ابدأ الجولة</button>
+          <button id="revealAnswerBtn" class="btn secondary btn-block-mobile" style="display:none;">اكشف الإمبوستر والكلمة</button>
+          <button id="newRoundBtn" class="btn primary btn-block-mobile" style="display:none;">جولة جديدة</button>
+          <button id="endGameBtn" class="btn danger btn-block-mobile" style="display:none;">إنهاء اللعبة</button>
+        </div>
+
+        <div id="gameArea" class="game-area game-area-page">
+          <div class="empty small-empty">جارٍ تحميل اللعبة...</div>
+        </div>
+      </section>
+
+      <section class="card side-card">
+        <h2 class="section-title">اللاعبون</h2>
+        <ul id="playersList" class="players-list"></ul>
+
+        <div class="divider"></div>
+        <h2 class="section-title">دردشة الغرفة</h2>
+        <div id="chatLog" class="chat-log chat-log-compact"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" class="input" placeholder="اكتب رسالة..." maxlength="500" autocomplete="off" />
+          <button class="btn primary send-btn" type="submit">إرسال</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>من الإمبوستر؟</span>
+      <span id="selfInfo" class="muted"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="imposter.js"></script>
+</body>
+</html>

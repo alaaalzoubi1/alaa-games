@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ارسم وخمّن — غرف لعب جماعية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="app page-game">
+    <header class="top top-compact">
+      <a class="back-link" href="index.html" id="backLink">→ الرجوع للغرفة</a>
+      <div class="top-actions">
+        <div class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">جارٍ الاتصال...</span></div>
+        <button type="button" id="soundBtn" class="btn small ghost sound-btn" title="تشغيل/كتم الصوت">🔊</button>
+      </div>
+    </header>
+
+    <main class="draw-page-grid">
+      <section class="card draw-main-card">
+        <div class="game-hero-top">
+          <div>
+            <div class="room-badge">لعبة جماعية</div>
+            <h1 class="game-title">🎨 ارسم وخمّن</h1>
+          </div>
+          <div class="room-mini">
+            <div class="muted small-note">الغرفة</div>
+            <div id="roomCodeDisplay" class="code-badge">----</div>
+            <div id="roomTitle" class="muted small-note"></div>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <span class="meta-chip" id="roundChip">الدورة: —</span>
+          <span class="meta-chip" id="targetChip">هدف النقاط: 80</span>
+          <span class="meta-chip timer-chip" id="timerChip">⏱️ --</span>
+          <span id="hostTag" class="host-tag" style="display:none;">أنت المضيف</span>
+        </div>
+
+        <!-- Word / Mask banner -->
+        <div id="wordBanner" class="word-banner">
+          <div class="muted">جارٍ تجهيز اللعبة...</div>
+        </div>
+
+        <!-- Drawer word choices -->
+        <div id="wordChoicesBox" class="choices-box" style="display:none;">
+          <div class="choices-title">اختر كلمة لترسمها (أو سيتم اختيار واحدة تلقائياً)</div>
+          <div class="choices-grid" id="choicesGrid"></div>
+        </div>
+
+        <!-- Turn result banner -->
+        <div id="turnSummaryBox" class="turn-summary" style="display:none;"></div>
+
+        <div class="timer-track"><div id="timerFill" class="timer-fill" style="width:100%"></div></div>
+
+        <!-- Canvas -->
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="drawCanvas" width="1200" height="840"></canvas>
+          <div id="canvasOverlay" class="canvas-overlay"></div>
+          <div id="reactionLayer" class="reaction-layer"></div>
+        </div>
+
+        <!-- Emoji reactions -->
+        <div class="reactions-bar" id="reactionsBar" aria-label="تفاعلات">
+          <button type="button" class="react-btn" data-emoji="😂" title="ضحك">😂</button>
+          <button type="button" class="react-btn" data-emoji="👏" title="تصفيق">👏</button>
+          <button type="button" class="react-btn" data-emoji="🔥" title="رائع">🔥</button>
+          <button type="button" class="react-btn" data-emoji="😍" title="إعجاب">😍</button>
+          <button type="button" class="react-btn" data-emoji="🤔" title="تفكير">🤔</button>
+          <button type="button" class="react-btn" data-emoji="❤️" title="قلب">❤️</button>
+        </div>
+
+        <!-- Drawer tools -->
+        <div id="drawTools" class="draw-tools" style="display:none;">
+          <div class="tools-row">
+            <div class="palette" id="palette"></div>
+            <input type="color" id="customColor" class="color-picker" value="#1a1a2e" title="لون مخصص" />
+          </div>
+          <div class="tools-row">
+            <div class="sizes" id="sizes">
+              <button type="button" class="size-btn" data-size="5" title="رسم رفيع"><span style="width:6px;height:6px"></span></button>
+              <button type="button" class="size-btn selected" data-size="11" title="رسم متوسط"><span style="width:12px;height:12px"></span></button>
+              <button type="button" class="size-btn" data-size="20" title="رسم سميك"><span style="width:20px;height:20px"></span></button>
+              <button type="button" class="size-btn" data-size="34" title="رسم عريض"><span style="width:28px;height:28px"></span></button>
+            </div>
+            <div class="tools-actions">
+              <button type="button" id="fillBtn" class="btn small tool-btn" title="ملء منطقة باللون المختار — اضغط على المنطقة">🪣 تعبئة</button>
+              <button type="button" id="eraserBtn" class="btn small tool-btn">🧽 ممحاة</button>
+              <button type="button" id="undoBtn" class="btn small tool-btn">↩️ تراجع</button>
+              <button type="button" id="clearBtn" class="btn small danger tool-btn">🗑️ مسح</button>
+            </div>
+          </div>
+          <p class="hint" id="fillHint" style="margin:6px 0 0; display:none;">🪣 وضع التعبئة مفعّل: اختر لوناً ثم اضغط داخل المساحة لتلوينها.</p>
+        </div>
+
+        <!-- Host controls -->
+        <div class="draw-host-box" style="margin-top:14px;">
+          <div id="hostStartBox" class="host-start-box" style="display:none;">
+            <div class="draw-settings">
+              <div class="setting-item">
+                <label class="label" for="turnSecondsSelect">وقت رسم الكلمة</label>
+                <select id="turnSecondsSelect" class="input">
+                  <option value="45">45 ثانية</option>
+                  <option value="60" selected>60 ثانية</option>
+                  <option value="75">75 ثانية</option>
+                  <option value="90">90 ثانية</option>
+                  <option value="120">120 ثانية</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label class="label" for="targetPointsSelect">نقاط الفوز المطلوبة</label>
+                <select id="targetPointsSelect" class="input">
+                  <option value="50">50 نقطة (سريع)</option>
+                  <option value="80" selected>80 نقطة (متوسط)</option>
+                  <option value="120">120 نقطة</option>
+                  <option value="160">160 نقطة</option>
+                  <option value="200">200 نقطة</option>
+                </select>
+              </div>
+              <div class="setting-item">
+                <label class="label" for="pointsModeSelect">نظام النقاط</label>
+                <select id="pointsModeSelect" class="input">
+                  <option value="classic13" selected>12 / 11 للمخمّن + 13 للرسام</option>
+                  <option value="gartic">غارتك: حسب السرعة + 15 للرسام</option>
+                </select>
+              </div>
+            </div>
+            <button id="startDrawBtn" class="btn primary btn-full" type="button">🎨 ابدأ لعبة ارسم وخمّن</button>
+            <p class="hint" style="margin-top:8px; margin-bottom:0;">تحتاج لاعبين على الأقل (2). تُختار الكلمات عشوائياً من قائمة الكلمات المشتركة.</p>
+          </div>
+
+          <div id="hostActiveBox" class="host-active-box" style="display:none;">
+            <button id="endDrawBtn" class="btn danger btn-full" type="button">إنهاء لعبة الرسم</button>
+          </div>
+          <p id="nonHostHint" class="muted small-note" style="margin:12px 0 0; text-align:center;"></p>
+        </div>
+      </section>
+
+      <aside class="draw-side">
+        <section class="card side-card draw-chat-card">
+          <div class="section-head">
+            <h2 class="section-title">التخمين والدردشة</h2>
+          </div>
+          <div id="chatLog" class="chat-log draw-chat-log"></div>
+          <form id="chatForm" class="chat-form" autocomplete="off">
+            <input id="chatInput" class="input" placeholder="اكتب تخمينك هنا..." maxlength="120" autocomplete="off" />
+            <button class="btn primary send-btn" type="submit">إرسال</button>
+          </form>
+          <p id="chatHint" class="hint" style="margin:8px 0 0;"></p>
+        </section>
+
+        <section class="card side-card">
+          <div class="section-head">
+            <h2 class="section-title">النقاط</h2>
+            <span class="muted small-note">أول من يصل للهدف يفوز 🏆</span>
+          </div>
+          <div id="scoreBoard" class="scoreboard">
+            <div class="empty small-empty">جارٍ تحميل اللاعبين...</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>ارسم وخمّن</span>
+      <span id="selfInfo" class="muted"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <script src="draw.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>غرف لعب جماعية</title>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,36 +14,36 @@
         <div class="logo">🎮</div>
         <div>
           <h1>غرف لعب جماعية</h1>
-          <p class="sub">أنشئ غرفة وادعُ أصدقاءك بالكود — يعمل برابط مستضاف أو على نفس الشبكة</p>
+          <p class="sub">أنشئ غرفة، ادعُ أصدقاءك، وابدأ اللعب من الجوال</p>
         </div>
       </div>
       <div class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">جارٍ الاتصال...</span></div>
     </header>
 
-    <main class="grid">
+    <main class="stack">
       <section class="card" id="setupCard">
         <h2>ابدأ</h2>
-        <p class="muted">اكتب اسمك، ثم أنشئ غرفة أو انضم لغرفة موجودة.</p>
+        <p class="muted">اكتب اسمك ثم أنشئ غرفة أو انضم بكود.</p>
 
-        <label class="label">اسمك</label>
-        <input id="playerName" class="input" placeholder="مثال: أحمد" maxlength="24" />
+        <label class="label" for="playerName">اسمك</label>
+        <input id="playerName" class="input" placeholder="مثال: أحمد" maxlength="24" autocomplete="name" />
 
         <div class="divider"></div>
 
         <div class="two">
           <div class="panel">
-            <h3>إنشاء غرفة (المضيف)</h3>
-            <label class="label">اسم الغرفة</label>
+            <h3>إنشاء غرفة</h3>
+            <p class="hint">أنت المضيف. شارك الكود مع أصدقائك.</p>
+            <label class="label" for="roomName">اسم الغرفة</label>
             <input id="roomName" class="input" placeholder="مثال: غرفة الأصدقاء" maxlength="30" />
-            <button id="createBtn" class="btn primary">إنشاء غرفة</button>
-            <p class="hint">ستحصل على كود غرفة. شاركه مع أصدقائك لينضموا من نفس الرابط.</p>
+            <button id="createBtn" class="btn primary btn-full">إنشاء غرفة</button>
           </div>
           <div class="panel">
-            <h3>الانضمام لغرفة</h3>
-            <label class="label">كود الغرفة</label>
-            <input id="roomCode" class="input code-input" placeholder="ABCD" maxlength="8" />
-            <button id="joinBtn" class="btn">انضم بالكود</button>
-            <p class="hint">أو اختر غرفة من قائمة الغرف المتاحة.</p>
+            <h3>الانضمام بكود</h3>
+            <p class="hint">أدخل الكود الذي أرسله لك المضيف.</p>
+            <label class="label" for="roomCode">كود الغرفة</label>
+            <input id="roomCode" class="input code-input" placeholder="ABCD" maxlength="8" inputmode="latin" autocapitalize="characters" />
+            <button id="joinBtn" class="btn btn-full">انضمام</button>
           </div>
         </div>
 
@@ -60,68 +60,88 @@
 
       <section class="card" id="roomCard" style="display:none;">
         <div class="room-top">
-          <div>
+          <div class="room-top-main">
             <div class="room-badge">داخل الغرفة</div>
-            <h2 id="roomTitle">اسم الغرفة</h2>
+            <h2 id="roomTitle" class="room-title">اسم الغرفة</h2>
             <div class="room-meta">
-              <span>الكود: <strong id="roomCodeDisplay" class="code-badge">----</strong></span>
-              <button id="copyCodeBtn" class="btn tiny ghost">نسخ الكود</button>
+              <span class="meta-chip">الكود: <strong id="roomCodeDisplay" class="code-inline">----</strong></span>
+              <button id="copyCodeBtn" class="btn tiny ghost">نسخ</button>
               <span id="hostTag" class="host-tag" style="display:none;">أنت المضيف</span>
             </div>
           </div>
           <button id="leaveBtn" class="btn danger small">مغادرة</button>
         </div>
 
-        <div class="room-grid">
-          <div class="players-panel">
-            <h3>اللاعبون (<span id="playersCount">0</span>)</h3>
+        <div class="lobby-grid">
+          <div class="panel panel-soft">
+            <div class="section-head">
+              <h3>اللاعبون (<span id="playersCount">0</span>)</h3>
+            </div>
             <ul id="playersList" class="players-list"></ul>
 
-            <div class="game-box" id="gameBox">
-              <div class="game-box-head">
-                <h3>🎲 الألعاب</h3>
-                <span id="gameStatus" class="muted small-note">اختر لعبة للبدء</span>
-              </div>
-              <div id="hostGameControls" class="host-game-controls" style="display:none;">
-                <button id="startImposterBtn" class="btn primary">🕵️ ابدأ "من الإمبوستر؟"</button>
-                <button id="endGameBtn" class="btn danger small" style="display:none;">إنهاء اللعبة</button>
-              </div>
-              <div id="gameArea" class="game-area">
-                <div class="empty small-empty">المضيف يختار اللعبة. (تحتاجون 3 لاعبين على الأقل للإمبوستر)</div>
-              </div>
-            </div>
-
             <div class="share-box">
-              <h4>كيف ينضم الآخرون؟</h4>
-              <ol>
-                <li>شاركهم <strong>رابط الموقع</strong> (أو امسح الـ QR).</li>
-                <li>أعطهم <strong>كود الغرفة</strong> ليكتبوْه في خانة الانضمام.</li>
-              </ol>
+              <h4>دعوة الأصدقاء</h4>
+              <p class="hint share-hint">شارك الرابط ثم أعطهم كود الغرفة.</p>
               <div class="addr-list" id="addrList">
                 <div class="addr muted">جارٍ تجهيز الرابط...</div>
               </div>
               <div class="qr-wrap">
                 <img id="qrImg" class="qr" alt="QR" style="display:none;" />
-                <div class="muted small-note">امسح الـ QR من جهاز آخر لفتح الموقع بسرعة.</div>
+                <div class="muted small-note">امسح QR لفتح الموقع.</div>
               </div>
-              <p class="hint">ملاحظة: عند الاستضافة المجانية قد ينام السيرفر بعد فترة خمول ويحتاج ثوانٍ ليستيقظ.</p>
             </div>
           </div>
 
-          <div class="chat-panel">
-            <h3>الدردشة</h3>
-            <div id="chatLog" class="chat-log"></div>
-            <form id="chatForm" class="chat-form">
-              <input id="chatInput" class="input" placeholder="اكتب رسالة..." maxlength="500" autocomplete="off" />
-              <button class="btn primary" type="submit">إرسال</button>
-            </form>
+          <div class="panel panel-soft">
+            <div class="section-head">
+              <h3>الألعاب</h3>
+              <span id="gameStatus" class="muted small-note">اختر لعبة</span>
+            </div>
+
+            <div class="games-list">
+              <div class="game-card">
+                <div class="game-card-icon">🕵️</div>
+                <div class="game-card-body">
+                  <div class="game-card-title">من الإمبوستر؟</div>
+                  <div class="game-card-desc">كلمة سرية للجميع إلا لاعب واحد. ناقشوا ثم اكشفوا الإمبوستر.</div>
+                  <div class="game-card-meta">3 - 12 لاعب</div>
+                </div>
+              </div>
+
+              <div class="game-card">
+                <div class="game-card-icon">🎨</div>
+                <div class="game-card-body">
+                  <div class="game-card-title">ارسم وخمّن</div>
+                  <div class="game-card-desc">دور كل لاعب يرسم والآخرون يخمّنون لحظياً. أسرع تخمين يأخذ نقاطاً أعلى، وأول من يصل لهدف النقاط يفوز!</div>
+                  <div class="game-card-meta">2 - 12 لاعب · وقت ونقاط فوز</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="hostGameControls" class="host-game-controls" style="display:none;">
+              <button id="startImposterBtn" class="btn primary btn-full">ابدأ لعبة من الإمبوستر؟</button>
+              <button id="startDrawBtn" class="btn btn-full btn-draw-accent">🎨 ابدأ لعبة ارسم وخمّن</button>
+            </div>
+            <p id="playerGameHint" class="muted small-note" style="margin-top:10px;">بانتظار المضيف لاختيار اللعبة.</p>
+            <a id="goGameLink" class="btn primary btn-full game-link" href="imposter.html" style="display:none; margin-top:10px;">الدخول إلى صفحة اللعبة</a>
           </div>
+        </div>
+
+        <div class="panel panel-soft chat-panel-full">
+          <div class="section-head">
+            <h3>دردشة الغرفة</h3>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" class="input" placeholder="اكتب رسالة..." maxlength="500" autocomplete="off" />
+            <button class="btn primary send-btn" type="submit">إرسال</button>
+          </form>
         </div>
       </section>
     </main>
 
     <footer class="foot">
-      <span>غرف جماعية + دردشة</span>
+      <span>غرف جماعية + ألعاب</span>
       <span id="selfInfo" class="muted"></span>
     </footer>
   </div>
